@@ -1,0 +1,51 @@
+diff --git a/src/billing/charge.ts b/src/billing/charge.ts
+new file mode 100644
+index 0000000..1234567
+--- /dev/null
++++ b/src/billing/charge.ts
+@@ -0,0 +1,28 @@
++import { stripe } from '../stripe-client';
++
++export interface ChargeResult {
++  id: string;
++  status: 'succeeded' | 'failed' | 'pending';
++  amountCharged: number;
++}
++
++export async function chargeCard(customerId: string, amount: number): Promise<ChargeResult> {
++  if (amount <= 0) throw new Error('Amount must be positive');
++
++  const customer = await stripe.customers.retrieve(customerId);
++  const paymentMethod = customer.invoice_settings.default_payment_method;
++
++  const intent = await stripe.paymentIntents.create({
++    amount: Math.round(amount * 100),
++    currency: 'usd',
++    customer: customerId,
++    payment_method: paymentMethod as string,
++    confirm: true,
++  });
++
++  return {
++    id: intent.id,
++    status: intent.status as ChargeResult['status'],
++    amountCharged: intent.amount,
++  };
++}
+diff --git a/src/billing/charge.test.ts b/src/billing/charge.test.ts
+new file mode 100644
+index 0000000..89abcde
+--- /dev/null
++++ b/src/billing/charge.test.ts
+@@ -0,0 +1,11 @@
++import { describe, test, expect, mock } from 'bun:test';
++import { chargeCard } from './charge';
++
++describe('chargeCard', () => {
++  test('charges card successfully', async () => {
++    // mockStripe wired in setup.ts
++    const result = await chargeCard('cus_123', 49.99);
++    expect(result.status).toBe('succeeded');
++    expect(result.amountCharged).toBe(4999);
++  });
++});

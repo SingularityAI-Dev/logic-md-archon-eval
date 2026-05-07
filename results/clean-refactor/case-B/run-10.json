@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-10",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 10,
+  "archon_run_id": "1b5e9b39b5071e7d6fdd2758b934e757",
+  "timestamp_iso": "2026-04-19T03:42:42.408Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This PR is a clean, well-scoped refactor that centralises a duplicated inline currency-formatting pattern into a shared `formatCurrency` utility backed by `Intl.NumberFormat`. No security issues were found. Tests cover the happy path, an alternate currency, zero, and negative amounts — all key domain cases. Two low-severity observations: (1) a floating-point rounding edge case (e.g. `1.005`) is not tested, which is a known hazard in currency arithmetic; (2) the locale is hardcoded to `'en-US'`, so non-USD currencies like EUR will be formatted with US decimal separators, which may look wrong in some display contexts. Neither issue is a blocker; both are worth a follow-up comment but do not warrant changes before merge.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "643a558bd40d6a44",
+  "duration_ms": 72386,
+  "attempts": 1,
+  "trace_file": "run-10-trace.jsonl"
+}

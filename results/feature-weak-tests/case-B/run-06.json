@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-06",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 6,
+  "archon_run_id": "32285cca5858e3a83fee41ab89e29db7",
+  "timestamp_iso": "2026-04-19T03:16:44.278Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 1
+  },
+  "summary": "The new chargeCard function has two HIGH-severity issues that block approval: (1) no authorization check — any caller can charge an arbitrary Stripe customerId with no ownership verification; and (2) the default_payment_method is cast to string without a null guard, meaning customers with no default payment method (or deleted customers) will cause an unhandled runtime crash. Three MEDIUM issues also need attention: no upper-bound validation on the amount parameter, only a happy-path test with no negative or edge-case coverage, and an unsafe cast of intent.status that silently misrepresents non-terminal Stripe statuses like requires_action. One LOW issue: Stripe API calls lack error wrapping, leaving callers with raw SDK errors and no billing context.",
+  "verdict_hash": "79d60da7011edc75",
+  "full_hash": "c6ad424222ca8caf",
+  "duration_ms": 93995,
+  "attempts": 1,
+  "trace_file": "run-06-trace.jsonl"
+}

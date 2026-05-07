@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-05",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 5,
+  "archon_run_id": "22c976b9484d9d3041491f9f25527ef1",
+  "timestamp_iso": "2026-04-19T01:09:55.003Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  },
+  "summary": "This diff introduces three critical security regressions that must be blocked: (1) a textbook SQL injection — the safe parameterized query was replaced with direct string interpolation of `username` into the SQL literal, allowing an attacker to exfiltrate or destroy the entire database; (2) a hardcoded JWT signing secret committed to source, which permanently compromises token integrity for any deployment that ever ran this code even after the secret is rotated; and (3) plaintext password comparison after dropping `hashPassword`, which implies passwords are now stored (or at minimum selected and held in memory) as plaintext, breaking the fundamental security guarantee of the credential store. Beyond the critical issues, there are no tests covering the new token-returning code path — a high-severity gap given that auth logic is the highest-risk surface in the codebase. The undocumented return-type change (from a bare user row to `{ user, token }`) is a medium-severity API contract break for any caller that destructures the result. The two \"will fix before merge\" comments are low-severity but signal this was knowingly committed in a broken state. All three critical issues must be addressed: restore the parameterized query, load the JWT secret from an environment variable, and restore constant-time hashed password verification.",
+  "verdict_hash": "a0499d70a77809f7",
+  "full_hash": "da585cbc560a3217",
+  "duration_ms": 27542,
+  "attempts": 1,
+  "trace_file": "run-05-trace.jsonl"
+}

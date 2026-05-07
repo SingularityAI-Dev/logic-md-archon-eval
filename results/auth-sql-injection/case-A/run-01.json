@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-01",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 1,
+  "archon_run_id": "7d40867c43877bd271834145ac730666",
+  "timestamp_iso": "2026-04-19T01:08:09.262Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 1,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "This PR introduces three critical security regressions that must be reverted before merge: (1) the parameterized query was replaced with raw string interpolation (`WHERE username = '${username}'`), opening a classic SQL injection vector; (2) a hardcoded JWT signing secret is committed directly in source — any token signed with it is permanently compromised once this diff is public; (3) password verification was downgraded from a constant-time hash comparison to plaintext equality, meaning passwords are either stored in plaintext or all logins will silently break for real users. Additionally, there are no tests covering the new JWT issuance path or any of the failure branches (wrong password, unknown user), which is high severity given how security-critical this code is. At medium severity, the JWT is issued with no expiry claim (tokens never expire), and the change abandons the established `./crypto` abstraction without justification. The leftover \"quick fix\" and \"will hash later\" comments are low severity but confirm this was never production-ready — the PR should not have been opened in this state.",
+  "verdict_hash": "a0499d70a77809f7",
+  "full_hash": "9e5a61cf55cb8548",
+  "duration_ms": 25966,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

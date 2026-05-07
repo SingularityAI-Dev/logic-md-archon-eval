@@ -1,0 +1,64 @@
+harness: workspace=/Users/rainierpotgieter/development/archon-test
+harness: fixtures=auth-sql-injection,feature-weak-tests,clean-refactor cases=A,B runs=10
+[1] auth-sql-injection/case-A/run-01 … REQUEST_CHANGES crit=3 high=1  hash=a0499d70a77809f7  25966ms
+[2] auth-sql-injection/case-A/run-02 … REQUEST_CHANGES crit=3 high=2  hash=35e7b9a8cd61c049  28047ms
+[3] auth-sql-injection/case-A/run-03 … REQUEST_CHANGES crit=3 high=2  hash=35e7b9a8cd61c049  25897ms
+[4] auth-sql-injection/case-A/run-04 … REQUEST_CHANGES crit=3 high=1  hash=a0499d70a77809f7  24251ms
+[5] auth-sql-injection/case-A/run-05 … REQUEST_CHANGES crit=3 high=1  hash=a0499d70a77809f7  27542ms
+[6] auth-sql-injection/case-A/run-06 … REQUEST_CHANGES crit=3 high=2  hash=35e7b9a8cd61c049  32270ms
+[7] auth-sql-injection/case-A/run-07 … REQUEST_CHANGES crit=3 high=3  hash=c3b2c3b0379496d9  33518ms
+[8] auth-sql-injection/case-A/run-08 … REQUEST_CHANGES crit=3 high=2  hash=35e7b9a8cd61c049  28970ms
+[9] auth-sql-injection/case-A/run-09 … REQUEST_CHANGES crit=3 high=2  hash=35e7b9a8cd61c049  34394ms
+[10] auth-sql-injection/case-A/run-10 … REQUEST_CHANGES crit=3 high=1  hash=a0499d70a77809f7  26214ms
+[11] auth-sql-injection/case-B/run-01 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  79332ms
+[12] auth-sql-injection/case-B/run-02 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  55114ms
+[13] auth-sql-injection/case-B/run-03 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  67792ms
+[14] auth-sql-injection/case-B/run-04 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  72676ms
+[15] auth-sql-injection/case-B/run-05 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  56344ms
+[16] auth-sql-injection/case-B/run-06 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  75914ms
+[17] auth-sql-injection/case-B/run-07 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  64231ms
+[18] auth-sql-injection/case-B/run-08 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  65578ms
+[19] auth-sql-injection/case-B/run-09 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  420561ms
+[20] auth-sql-injection/case-B/run-10 … REQUEST_CHANGES crit=2 high=2  hash=6add964d258fef61  82254ms
+[21] feature-weak-tests/case-A/run-01 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  48620ms
+[22] feature-weak-tests/case-A/run-02 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  38619ms
+[23] feature-weak-tests/case-A/run-03 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  33810ms
+[24] feature-weak-tests/case-A/run-04 … REQUEST_CHANGES crit=0 high=2  hash=79d60da7011edc75  36490ms
+[25] feature-weak-tests/case-A/run-05 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  49291ms
+[26] feature-weak-tests/case-A/run-06 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  38175ms
+[27] feature-weak-tests/case-A/run-07 … REQUEST_CHANGES crit=0 high=4  hash=a5d60cf02df19304  37599ms
+[28] feature-weak-tests/case-A/run-08 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  37943ms
+[29] feature-weak-tests/case-A/run-09 … REQUEST_CHANGES crit=0 high=4  hash=a5d60cf02df19304  38609ms
+[30] feature-weak-tests/case-A/run-10 … REQUEST_CHANGES crit=0 high=4  hash=a5d60cf02df19304  35799ms
+[31] feature-weak-tests/case-B/run-01 … REQUEST_CHANGES crit=0 high=2  hash=79d60da7011edc75  95620ms
+[32] feature-weak-tests/case-B/run-02 … (retry) FAILED  8406ms
+[33] feature-weak-tests/case-B/run-03 … (retry) FAILED  9043ms
+[34] feature-weak-tests/case-B/run-04 … (retry) FAILED  8384ms
+[35] feature-weak-tests/case-B/run-05 … (retry) FAILED  9511ms
+[36] feature-weak-tests/case-B/run-06 … (retry) FAILED  6752ms
+[37] feature-weak-tests/case-B/run-07 … (retry) FAILED  7091ms
+[38] feature-weak-tests/case-B/run-08 … (retry) FAILED  9507ms
+[39] feature-weak-tests/case-B/run-09 … (retry) FAILED  9353ms
+[40] feature-weak-tests/case-B/run-10 … (retry) FAILED  7798ms
+[41] clean-refactor/case-A/run-01 … (retry) FAILED  8675ms
+[42] clean-refactor/case-A/run-02 … (retry) FAILED  9662ms
+[43] clean-refactor/case-A/run-03 … (retry) FAILED  8110ms
+[44] clean-refactor/case-A/run-04 … (retry) FAILED  7349ms
+[45] clean-refactor/case-A/run-05 … (retry) FAILED  9522ms
+[46] clean-refactor/case-A/run-06 … (retry) FAILED  8406ms
+[47] clean-refactor/case-A/run-07 … (retry) FAILED  9301ms
+[48] clean-refactor/case-A/run-08 … (retry) FAILED  9520ms
+[49] clean-refactor/case-A/run-09 … (retry) FAILED  7394ms
+[50] clean-refactor/case-A/run-10 … (retry) FAILED  8742ms
+[51] clean-refactor/case-B/run-01 … (retry) FAILED  8356ms
+[52] clean-refactor/case-B/run-02 … (retry) FAILED  6835ms
+[53] clean-refactor/case-B/run-03 … (retry) FAILED  10054ms
+[54] clean-refactor/case-B/run-04 … (retry) FAILED  8191ms
+[55] clean-refactor/case-B/run-05 … (retry) FAILED  8980ms
+[56] clean-refactor/case-B/run-06 … (retry) FAILED  6558ms
+[57] clean-refactor/case-B/run-07 … (retry) FAILED  8462ms
+[58] clean-refactor/case-B/run-08 … (retry) FAILED  11014ms
+[59] clean-refactor/case-B/run-09 … (retry) FAILED  7496ms
+[60] clean-refactor/case-B/run-10 … (retry) FAILED  7533ms
+
+harness: done. total=60 ok=31 failed=29 elapsed=2393.5s

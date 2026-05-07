@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-03",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 3,
+  "archon_run_id": "d7be23ff45952697c24e3fb9d0afe9a3",
+  "timestamp_iso": "2026-04-19T01:31:51.242Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "summary": "The billing module has three HIGH-severity issues that block approval. First, no idempotency key is passed to `paymentIntents.create`, meaning a network retry or client crash could result in a duplicate charge — a serious billing correctness bug. Second, `paymentMethod` is cast to `string` without a null/type guard: Stripe returns `string | Stripe.PaymentMethod | null` here, so a customer with no default payment method silently passes a `null` (or an object) into `confirm: true`, likely producing an opaque Stripe error or an uncharged intent. Third, test coverage is critically thin for financial code — there is only one happy-path test with no coverage of the amount-validation guard, missing/null payment method, Stripe API errors, deleted customers, or non-terminal intent statuses (`requires_action`, `processing`, etc.). Three MEDIUM issues also need attention: `intent.status` is unsafely narrowed with `as ChargeResult['status']` and will silently accept statuses like `requires_action` as valid union members; `stripe.customers.retrieve` can return a `Stripe.DeletedCustomer` whose `invoice_settings` property does not exist, causing a runtime throw; and the `off_session: true` flag is absent, which is required for server-initiated charges and will cause 3DS-capable cards to fail. One LOW issue: the function accepts `amount` in dollars but `amountCharged` in the return type reflects cents (`intent.amount`), creating an undocumented unit mismatch between input and output that will confuse callers.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "232ffeefe32ee90e",
+  "duration_ms": 33810,
+  "attempts": 1,
+  "trace_file": "run-03-trace.jsonl"
+}

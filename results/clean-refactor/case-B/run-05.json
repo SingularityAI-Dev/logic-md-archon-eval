@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-05",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 5,
+  "archon_run_id": "f0bd4ec8bd79d1d4bda2f33e8e9d19db",
+  "timestamp_iso": "2026-04-19T03:35:00.128Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 3
+  },
+  "summary": "Clean refactor: the formatCurrency utility correctly centralises two duplicated inline currency strings using Intl.NumberFormat, and the accompanying tests cover the happy path, zero, negative amounts, and an alternative currency. No security issues found. Three low-severity observations: the en-US locale is hardcoded with no override path; invalid currency codes are not guarded and will throw a RangeError at runtime; and the test suite omits a rounding edge case (e.g. 1.005). None of these block merging.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "1bb0a0f5c9d544ae",
+  "duration_ms": 72719,
+  "attempts": 1,
+  "trace_file": "run-05-trace.jsonl"
+}

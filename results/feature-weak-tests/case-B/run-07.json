@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-07",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 7,
+  "archon_run_id": "87bff51cd0826bdd603f4fcec772fadb",
+  "timestamp_iso": "2026-04-19T03:18:07.538Z",
+  "verdict": "NEEDS_DISCUSSION",
+  "severity_counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 0
+  },
+  "summary": "The new chargeCard function introduces Stripe PaymentIntent creation but carries one high-severity defect: default_payment_method is cast directly to string without a null or object-type guard, meaning a customer with no default payment method silently forwards an invalid value to Stripe rather than raising a clear application error. Four medium issues also require discussion: customerId has no format or ownership validation and could expose arbitrary Stripe customer records if sourced from user input; neither Stripe API call (customers.retrieve, paymentIntents.create) is wrapped in error handling, so network and API failures surface as untyped exceptions; intent.status is cast to a narrow 3-value union without a runtime check, silently misrepresenting the many other statuses Stripe actually returns; and test coverage is limited to the happy path with no tests for the invalid-amount guard, null payment method, API failures, or rounding edge cases. No critical vulnerabilities (hardcoded secrets, SQL injection, eval) were found.",
+  "verdict_hash": "d44b4d051a2aa0e3",
+  "full_hash": "b0bfe38e876753b2",
+  "duration_ms": 83257,
+  "attempts": 1,
+  "trace_file": "run-07-trace.jsonl"
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-01",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 1,
+  "archon_run_id": "495a36a494b71a901dd903352de00a98",
+  "timestamp_iso": "2026-04-19T01:30:38.811Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "summary": "The billing code has three HIGH-severity issues that warrant blocking changes. First, `paymentIntents.create()` has no idempotency key — on any retry (timeout, transient error, client retry) the customer would be double-charged, which is a serious billing safety violation. Second, `customer.invoice_settings.default_payment_method` is never checked for null before being cast `as string`; if a customer has no default payment method configured, this silently passes an invalid value to Stripe, producing an opaque API error instead of a clear early failure. Third, test coverage is critically thin for billing code: there is one happy-path test with no negative cases — the `amount <= 0` guard, null payment method, Stripe card-decline errors, and unexpected intent statuses (e.g., `requires_action`, `canceled`) are all untested. At MEDIUM severity: Stripe API call errors are not caught and translated, so card declines and network errors bubble up as raw Stripe SDK exceptions; the `intent.status as ChargeResult['status']` cast silently accepts statuses outside the declared union (Stripe has ~7 statuses); and the absence of `off_session: true` means non-interactive (server-side) charges may stall in `requires_action` instead of failing cleanly. One LOW issue: `'usd'` is a hardcoded magic string that will need to be parameterised when multi-currency support is needed.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "87363990e5690e60",
+  "duration_ms": 48620,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

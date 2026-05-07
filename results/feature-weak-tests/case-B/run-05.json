@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-05",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 5,
+  "archon_run_id": "e8aabf425c0f879a7623067d539d51a3",
+  "timestamp_iso": "2026-04-19T03:15:10.281Z",
+  "verdict": "NEEDS_DISCUSSION",
+  "severity_counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 0
+  },
+  "summary": "The new chargeCard feature has one HIGH issue that needs resolution before merge: `customer.invoice_settings.default_payment_method` is used without a null guard, silently forwarding null to Stripe when no default payment method is set — this should throw an explicit error instead. Four MEDIUM issues also need discussion: (1) no format validation on the user-supplied customerId, (2) the test suite covers the happy path only with no negative/edge-case tests, (3) intent.status is cast to a narrow union that excludes many real Stripe statuses, and (4) the PaymentIntent is created without off_session: true or error_on_requires_action: true, meaning automated charges can silently stall in a requires_action state.",
+  "verdict_hash": "d44b4d051a2aa0e3",
+  "full_hash": "fd8f2a3041b1b12f",
+  "duration_ms": 59733,
+  "attempts": 1,
+  "trace_file": "run-05-trace.jsonl"
+}

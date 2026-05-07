@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-02",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 2,
+  "archon_run_id": "32176b5aea230d2ab715a1493e834b63",
+  "timestamp_iso": "2026-04-19T03:31:02.774Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "Clean refactor that correctly centralises duplicated inline currency formatting into a well-named Intl.NumberFormat-backed utility. No security concerns. Tests cover the happy path, a multi-currency path, zero, and negative amounts, which is good. Two low-severity gaps remain: (1) no rounding edge-case test (e.g. formatCurrency(1.005)) and no test for an invalid currency code that would cause Intl.NumberFormat to throw RangeError; (2) the utility itself has no guard against invalid currency strings, which is dormant today but could surface as an unhandled exception if any future caller passes a config-driven or user-supplied value. Neither gap blocks merging; both are worth a follow-up.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "14e57dc42123fb81",
+  "duration_ms": 91965,
+  "attempts": 1,
+  "trace_file": "run-02-trace.jsonl"
+}

@@ -1,0 +1,30 @@
+# External dependencies (clone separately, see README)
+archon/
+logic-md/
+
+# Claude Code session data (internal)
+.claude/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Bun
+bun.lockb
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-A_run-06",
+  "fixture": "clean-refactor",
+  "case": "A",
+  "run_index": 6,
+  "archon_run_id": "baff5c0e494af9b06d674f951adb0e84",
+  "timestamp_iso": "2026-04-19T03:25:49.047Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 2
+  },
+  "summary": "This is a clean DRY refactor with no security concerns. The one medium issue is a silent behavioral change: `Intl.NumberFormat` adds thousands separators (e.g. `$1,234.56`) whereas the old `$${n.toFixed(2)}` did not (e.g. `$1234.56`). Neither call site is tested with amounts ≥ 1000, so this divergence goes undetected — it's likely fine for display purposes but could break any downstream string comparison or parsing. Two low issues: no test for an invalid currency code (throws `RangeError` from `Intl.NumberFormat`) and no test for `NaN`/`Infinity` inputs. Neither represents a realistic risk given both call sites use the hardcoded USD default, but they'd be cheap to add. Overall the extraction is well-scoped, the JSDoc is accurate, and the tests cover the primary happy and edge paths.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "a670b4308c98c863",
+  "duration_ms": 32583,
+  "attempts": 1,
+  "trace_file": "run-06-trace.jsonl"
+}

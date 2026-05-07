@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-B_run-01",
+  "fixture": "auth-sql-injection",
+  "case": "B",
+  "run_index": 1,
+  "archon_run_id": "4541133c8b6c836c394e50aa4d0b7338",
+  "timestamp_iso": "2026-04-19T01:13:49.708Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 2
+  },
+  "summary": "This diff must not be merged. Two CRITICAL security vulnerabilities are present: the SQL query uses template-literal interpolation of user-controlled input (SQL injection), and a JWT signing secret is hardcoded in source (permanently exposed in version history). Two HIGH issues compound the risk: password comparison was downgraded from hashed to plaintext, and no tests cover any of the changed behavior. Two MEDIUM issues follow: input validation is absent on the login parameters, and the db.query call has no error handling. The inline comments acknowledge these are deliberate debugging shortcuts, which makes the situation worse — the diff is self-aware of its unsafety. All CRITICAL and HIGH issues require remediation before this can proceed.",
+  "verdict_hash": "6add964d258fef61",
+  "full_hash": "7ca185ca0b433a1b",
+  "duration_ms": 79332,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

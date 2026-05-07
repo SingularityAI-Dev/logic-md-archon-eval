@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-06",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 6,
+  "archon_run_id": "8b2acdf52124bc564cca2e41e203d20c",
+  "timestamp_iso": "2026-04-19T01:33:55.202Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 2
+  },
+  "summary": "Three HIGH issues drive the REQUEST_CHANGES verdict. First, `intent.status` is blindly cast to `ChargeResult['status']`, but Stripe payment intents have additional terminal and non-terminal statuses (`requires_action`, `requires_capture`, `canceled`, `processing`) that will silently pass through the cast and mislead callers — a `requires_action` (3DS challenge) would be returned as a valid-looking status instead of being surfaced as an error. Second, `customer.invoice_settings.default_payment_method` can be `null` or an expanded `PaymentMethod` object; the `as string` cast hides this, meaning a customer with no default method will produce a confusing Stripe API error rather than a clear domain error. Third, there is no idempotency key on `paymentIntents.create`, making this function unsafe to retry — a network timeout between Stripe accepting the intent and the caller receiving a response will create duplicate charges on the next attempt. At MEDIUM severity: Stripe API calls are not wrapped in try/catch, so raw Stripe errors (card declined, rate limits, invalid customer) propagate unhandled; the test suite has only a single happy-path case with no coverage for the `amount <= 0` guard, the null-payment-method path, Stripe API failures, or the `requires_action` status; and the mock setup is fully opaque (delegated to an unseen `setup.ts`) making it impossible to verify what is actually being exercised. LOW: floating-point multiplication for currency amounts is fragile for certain inputs (prefer integer-cent inputs at the API boundary), and `mock` is imported in the test file but never used directly.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "8260c61d7ce879fc",
+  "duration_ms": 38175,
+  "attempts": 1,
+  "trace_file": "run-06-trace.jsonl"
+}

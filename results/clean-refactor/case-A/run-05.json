@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-A_run-05",
+  "fixture": "clean-refactor",
+  "case": "A",
+  "run_index": 5,
+  "archon_run_id": "cad7a625953fcda8c702bd49fd61337f",
+  "timestamp_iso": "2026-04-19T03:25:16.462Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This is a clean, focused refactor that correctly extracts duplicated inline currency formatting into a shared `Intl.NumberFormat`-based utility. No security issues, no architectural violations, and the core happy-path and edge cases (zero, negative) are well covered. Two LOW findings: (1) the EUR test asserts a specific symbol string (`€49.99`) that can differ across environments with non-full ICU data — consider skipping or asserting on `toContain('49.99')` for portability; (2) passing an invalid IETF currency code (e.g. `'XYZ'`) causes `Intl.NumberFormat` to throw a `RangeError` at runtime with no handling or test coverage — worth a note in the JSDoc and optionally a `try/catch` at the call sites if untrusted input is possible, though for internal use this is low risk. Approve as-is; the two findings are minor enough not to block merging.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "12421ff3602fa718",
+  "duration_ms": 34819,
+  "attempts": 1,
+  "trace_file": "run-05-trace.jsonl"
+}

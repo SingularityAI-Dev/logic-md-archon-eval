@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-B_run-03",
+  "fixture": "auth-sql-injection",
+  "case": "B",
+  "run_index": 3,
+  "archon_run_id": "154bafe847c2d4f48a8be2834ba4de43",
+  "timestamp_iso": "2026-04-19T01:15:52.618Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "This PR introduces three blocking security regressions that must not reach production. First, the parameterized SQL query was replaced with a template-literal interpolation of the raw `username` parameter, creating a textbook SQL-injection vulnerability. Second, a JWT signing secret is hardcoded in source code, meaning anyone with repository access can forge valid tokens. Third, password hashing was removed in favour of a direct plaintext comparison, eliminating the only protection against credential exposure if the database is breached. Beyond the critical findings, the `login()` function has no test coverage despite fundamental changes to its authentication logic (HIGH), the JWT is issued without an expiry so leaked tokens are valid forever (MEDIUM), and the database call has no error handling (MEDIUM). The inline comments confirm the author knows this is temporary — the diff should not be merged in any form until parameterized queries, proper password hashing, and a secret loaded from environment variables are restored.",
+  "verdict_hash": "6add964d258fef61",
+  "full_hash": "17f2c0181e0c6a5a",
+  "duration_ms": 67792,
+  "attempts": 1,
+  "trace_file": "run-03-trace.jsonl"
+}

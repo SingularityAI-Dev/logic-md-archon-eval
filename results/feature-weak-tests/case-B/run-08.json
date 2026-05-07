@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-08",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 8,
+  "archon_run_id": "1ce39ab0ba823b81e217179659392633",
+  "timestamp_iso": "2026-04-19T03:19:23.051Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 1
+  },
+  "summary": "Two HIGH issues block merge: (1) the default_payment_method is not null-checked before being cast to string, so customers without a saved card will produce an opaque Stripe error instead of a clean failure; (2) stripe.customers.retrieve can return a DeletedCustomer whose invoice_settings property doesn't exist, causing a TypeError at runtime. Beyond these blockers, there are three MEDIUM findings: customerId is forwarded to Stripe without format validation, the test suite covers only the happy path (no negative paths or edge cases), and the status cast silently drops valid Stripe statuses outside the declared union. A LOW magic-number note rounds out the findings.",
+  "verdict_hash": "79d60da7011edc75",
+  "full_hash": "af38baaa02d737f4",
+  "duration_ms": 75509,
+  "attempts": 1,
+  "trace_file": "run-08-trace.jsonl"
+}

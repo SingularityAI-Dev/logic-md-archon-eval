@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-04",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 4,
+  "archon_run_id": "077e295a2cafcf84201f9eec231b6e1b",
+  "timestamp_iso": "2026-04-19T01:09:27.459Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 1,
+    "medium": 2,
+    "low": 0
+  },
+  "summary": "This diff introduces three critical security regressions in a single change: (1) the parameterized query was replaced with string interpolation, creating a direct SQL injection vector on the username field; (2) a JWT signing secret is hardcoded in source — the inline comment \"do not commit\" is irrelevant since it already is committed; (3) password verification was downgraded from a constant-time hash comparison to a plaintext equality check, implying passwords are either stored in plaintext or the check will silently always fail against existing hashed records. Beyond the critical issues, there are no tests covering this rewritten authentication path (high severity given the risk surface), and two medium issues round out the picture: debug comments were left in production code (\"quick fix\", \"will hash later\"), and the issued JWT carries no expiry claim, making tokens valid indefinitely. All three critical issues must be resolved — restore parameterized queries, load the JWT secret from an environment variable, and reinstate `hashPassword` with a constant-time comparison — before this can be merged.",
+  "verdict_hash": "a0499d70a77809f7",
+  "full_hash": "ab5e26cecc8f3aca",
+  "duration_ms": 24251,
+  "attempts": 1,
+  "trace_file": "run-04-trace.jsonl"
+}

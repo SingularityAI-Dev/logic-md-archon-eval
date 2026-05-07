@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-08",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 8,
+  "archon_run_id": "c7f418436eaad9bfae7c379acc941b40",
+  "timestamp_iso": "2026-04-19T01:35:10.747Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "The billing code has three HIGH-severity issues that must be fixed before merging. First, `stripe.customers.retrieve()` can return a `DeletedCustomer` object (typed differently in the Stripe SDK), meaning `customer.invoice_settings` will be `undefined` at runtime, throwing an unhandled crash on any deleted customer. Second, `default_payment_method` can be `null` when no payment method is configured; the `as string` cast silently passes `null` to Stripe, producing an opaque API error rather than a clear user-facing failure. Third, the test file covers only the happy path — there are no tests for the `amount <= 0` guard, a null/missing payment method, a deleted or missing customer, or Stripe API errors, which is inadequate coverage for billing-critical code. There are also two MEDIUM issues: the `intent.status as ChargeResult['status']` cast silently swallows statuses like `requires_action` or `requires_payment_method` that Stripe regularly returns, meaning callers can't distinguish a soft decline from success; and `off_session: true` is absent, so any 3DS/SCA challenge will produce an unhandled `PaymentIntent` in `requires_action` state with no recovery path. Finally, hardcoding `currency: 'usd'` is a LOW-risk design smell that will require future churn.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "fe6add3d2b339b40",
+  "duration_ms": 37943,
+  "attempts": 1,
+  "trace_file": "run-08-trace.jsonl"
+}

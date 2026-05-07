@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-03",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 3,
+  "archon_run_id": "424c7050b971e680ac1e8ae2534e69d9",
+  "timestamp_iso": "2026-04-19T03:32:22.743Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "Clean refactor that extracts duplicated inline currency formatting into a well-named shared utility (Intl.NumberFormat) and replaces both call sites. No security issues found. Tests cover the happy path, a zero edge case, and negative amounts — good coverage. Two LOW findings: (1) the test suite is missing a currency-rounding edge case (e.g. 49.999) and an invalid-currency-code test that would surface the RangeError thrown by Intl.NumberFormat; (2) the locale is hardcoded to 'en-US', which may need parameterisation if the app later targets non-US markets. Neither finding blocks merging. Verdict: APPROVE.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "dc47557ff19e6585",
+  "duration_ms": 79965,
+  "attempts": 1,
+  "trace_file": "run-03-trace.jsonl"
+}

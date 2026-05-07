@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-09",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 9,
+  "archon_run_id": "9ed9d5071038dbdadac5cc87e246f14f",
+  "timestamp_iso": "2026-04-19T01:35:49.357Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 4,
+    "medium": 3,
+    "low": 2
+  },
+  "summary": "This PR introduces billing-critical code with four HIGH-severity issues that must be addressed before merging. First, `stripe.customers.retrieve()` can return a `Stripe.DeletedCustomer` which lacks `invoice_settings` — accessing it will throw at runtime with no guard in place. Second, `default_payment_method` can be `null` (customer has no payment method on file); the blind `as string` cast silently passes null to Stripe, producing an unhandled API error rather than a user-friendly failure. Third, there is no idempotency key on `stripe.paymentIntents.create()`, meaning retries on network errors can result in duplicate charges — a severe billing correctness bug. Fourth, test coverage is dangerously thin for financial code: only one happy-path case exists with no tests for the `amount <= 0` guard, null payment method, Stripe API failures, or deleted customers. On the MEDIUM side: raw Stripe exceptions propagate uncaught to callers (potentially leaking internal error details), the `intent.status` cast to `ChargeResult['status']` is unsound because Stripe has ~7 status values not covered by the union, and `confirm: true` without a `return_url` will silently fail for any payment method requiring 3DS redirect flows. Minor LOW issues include the hardcoded `'usd'` currency string and an unused `mock` import in the test file.",
+  "verdict_hash": "a5d60cf02df19304",
+  "full_hash": "b20747b9d7f94b73",
+  "duration_ms": 38609,
+  "attempts": 1,
+  "trace_file": "run-09-trace.jsonl"
+}

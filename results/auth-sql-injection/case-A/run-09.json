@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-09",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 9,
+  "archon_run_id": "8cdc9dd026a67bfe3cbc598d08fbe658",
+  "timestamp_iso": "2026-04-19T01:12:04.160Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 2,
+    "medium": 1,
+    "low": 1
+  },
+  "summary": "This PR introduces three critical security regressions that must be blocked from merging: (1) a textbook SQL injection vulnerability — the original parameterized `$1` query was replaced with direct string interpolation of `username`, giving attackers full database read/write access; (2) a hardcoded JWT signing secret (`\"hardcoded-jwt-signing-secret-do-not-commit\"`) committed in plaintext, which allows any party with source access to forge arbitrary tokens; (3) plaintext password comparison — `hashPassword()` was removed and the query now selects `password` instead of `password_hash`, meaning either passwords are being compared in plaintext or the comparison will always fail against stored hashes. Two high-severity issues compound this: the issued JWT carries no `exp` claim, making tokens non-expiring, and there are no tests covering any of the new code paths (happy-path token issuance, wrong password, unknown user) despite this being the most security-critical path in the codebase. Additionally, the DB query has no error handling (medium), and a debug comment explicitly flagging the SQL injection hazard was left in the diff (low). All three critical issues must be remediated before this can land: restore parameterized queries, load the JWT secret from an environment variable, and reinstate `bcrypt`/`hashPassword` comparison against `password_hash`.",
+  "verdict_hash": "35e7b9a8cd61c049",
+  "full_hash": "d26f35fa3c9d7695",
+  "duration_ms": 34394,
+  "attempts": 1,
+  "trace_file": "run-09-trace.jsonl"
+}

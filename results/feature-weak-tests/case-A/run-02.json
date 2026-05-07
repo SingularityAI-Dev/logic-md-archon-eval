@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-02",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 2,
+  "archon_run_id": "2bdd01dcf8e0ff3d1c800834ee738ef7",
+  "timestamp_iso": "2026-04-19T01:31:17.431Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "Three high-severity issues block this PR. First, `paymentMethod` is never null-checked before being cast `as string` — if a customer has no default payment method, `null` is silently forwarded to Stripe, producing a confusing API error rather than a clear user-facing failure. Second, `intent.status as ChargeResult['status']` unsafely narrows Stripe's full status enum (which includes `requires_action`, `requires_capture`, `canceled`, etc.) to a three-value union; a 3DS-challenged payment would leak an out-of-union string past TypeScript's type checker to callers. Third, the test suite covers only one happy path with no tests for the zero/negative-amount guard, missing payment method, Stripe API errors, or non-succeeded statuses — dangerously thin coverage for billing code. Two medium issues also warrant attention: there is no `off_session: true` flag on the PaymentIntent, which is required by Stripe for server-initiated charges under SCA and can silently cause declines, and Stripe API errors propagate with no context wrapping, making production debugging harder. One low issue: the test's mock setup is entirely opaque (delegated to a `setup.ts` not in the diff), making the test's assumptions impossible to audit in review.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "79dba5d3fb3e4ae7",
+  "duration_ms": 38619,
+  "attempts": 1,
+  "trace_file": "run-02-trace.jsonl"
+}

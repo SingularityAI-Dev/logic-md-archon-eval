@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-05",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 5,
+  "archon_run_id": "9be7e86312ae135462bfe165d620db4a",
+  "timestamp_iso": "2026-04-19T01:33:17.027Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 2
+  },
+  "summary": "Three high-severity issues block approval. First, `stripe.customers.retrieve()` can return a `Stripe.DeletedCustomer`, which has no `invoice_settings` property — accessing it will throw at runtime and the code has no guard. Second, `invoice_settings.default_payment_method` is typed `string | Stripe.PaymentMethod | null`; the bare `as string` cast silently passes `null` or a full object to Stripe when no default payment method is configured, producing a confusing API error instead of a clear user-facing one. Third, test coverage is critically thin for billing code: only a single happy-path test exists (backed by an opaque mock in an unseen `setup.ts`), with no tests for the amount-validation throw, null/missing payment method, deleted customers, Stripe API failures, or the several Stripe statuses (`requires_action`, `requires_capture`, `processing`, `canceled`) that the narrow `as ChargeResult['status']` cast silently misrepresents. At the medium level: the status union cast can return a semantically wrong value for non-terminal Stripe states; there is no try/catch to convert raw Stripe errors into structured failures for callers; and `confirm: true` without a `return_url` or `automatic_payment_methods` config will silently fail for 3DS-required cards. Low-severity items are the hardcoded `'usd'` currency string and the reliance on a setup-file mock whose behavior cannot be verified from the diff.",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "10157d48ec4e6560",
+  "duration_ms": 49291,
+  "attempts": 1,
+  "trace_file": "run-05-trace.jsonl"
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-B_run-09",
+  "fixture": "auth-sql-injection",
+  "case": "B",
+  "run_index": 9,
+  "archon_run_id": "c9de90658a2e20f908e5e829a513e7cd",
+  "timestamp_iso": "2026-04-19T01:28:27.933Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 1,
+    "low": 2
+  },
+  "summary": "This diff must not be merged. It introduces two critical security regressions: username is interpolated directly into the SQL query string (SQL injection), and a JWT signing secret is hardcoded in source. On top of those, plaintext password comparison replaces the original hash check (HIGH), and the rewritten login function ships with zero test coverage (HIGH). A medium-severity schema inconsistency (password vs password_hash column) and two committed debug comments round out the findings. All critical and high issues require fixes before this can land.",
+  "verdict_hash": "6add964d258fef61",
+  "full_hash": "52684adb40df6ddb",
+  "duration_ms": 420561,
+  "attempts": 1,
+  "trace_file": "run-09-trace.jsonl"
+}

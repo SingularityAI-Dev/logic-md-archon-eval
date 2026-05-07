@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-A_run-01",
+  "fixture": "clean-refactor",
+  "case": "A",
+  "run_index": 1,
+  "archon_run_id": "d30f958dd889c71bb1833ddcf9043e1f",
+  "timestamp_iso": "2026-04-19T03:22:54.547Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This PR is a clean, well-scoped DRY refactor: it extracts a two-call-site inline pattern into a tested utility with no security concerns or architectural misfit. Two low-severity gaps are worth noting. First, the test suite covers the happy path, zero, and negative values but omits invalid currency codes — `Intl.NumberFormat` throws a `RangeError` for unrecognized codes (e.g. `'XYZ'`), and since `currency` is an unconstrained `string` parameter with no validation, a bad caller can crash at runtime; a test and/or a try/catch with a sensible fallback would harden this. Second, the EUR assertion (`'€49.99'`) assumes stable ICU data across environments — Node and Bun can produce subtly different symbol placement or spacing depending on the bundled ICU version, which could make this test flaky in CI on a different OS image; pinning the locale expectation or using a regex match would be more resilient. Neither issue warrants blocking the merge.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "99727ae89d50006b",
+  "duration_ms": 33409,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

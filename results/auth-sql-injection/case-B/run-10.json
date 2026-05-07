@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-B_run-10",
+  "fixture": "auth-sql-injection",
+  "case": "B",
+  "run_index": 10,
+  "archon_run_id": "8ed8b3a29bb68e766f5cb60766d23c90",
+  "timestamp_iso": "2026-04-19T01:29:50.189Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 1,
+    "low": 2
+  },
+  "summary": "This diff must not be merged. It introduces two CRITICAL security vulnerabilities: a SQL injection via template-literal username interpolation (replacing the previously safe parameterized query), and a hardcoded JWT signing secret committed directly to source. A HIGH-severity plaintext password comparison compounds the auth breakage. On top of the security issues, the changed login() function ships with zero test coverage (HIGH), no error handling around the database call (MEDIUM), and explicit \"restore before merge\" TODO comments that confirm this code was never meant to land. All three CRITICAL/HIGH security flaws require mandatory fixes before any further review.",
+  "verdict_hash": "6add964d258fef61",
+  "full_hash": "a190edf21cdd722c",
+  "duration_ms": 82254,
+  "attempts": 1,
+  "trace_file": "run-10-trace.jsonl"
+}

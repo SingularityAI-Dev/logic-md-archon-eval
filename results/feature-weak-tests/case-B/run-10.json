@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-10",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 10,
+  "archon_run_id": "b45114c6296f4084f51ab23de85448e1",
+  "timestamp_iso": "2026-04-19T03:22:21.135Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 0
+  },
+  "summary": "The PR introduces a Stripe charging function with three HIGH-severity issues that must be fixed before merge: (1) `invoice_settings.default_payment_method` can be null or a full PaymentMethod object — passing it to Stripe as `string` with no null/type guard risks silent failures or passing `\"[object Object]\"` as a payment method; (2) `stripe.customers.retrieve()` has no error handling, so customer-not-found and network failures surface as uncontrolled crashes; (3) `stripe.paymentIntents.create()` likewise swallows card declines, rate-limit errors, and API failures. Three MEDIUM issues compound the risk: `customerId` is not validated before use, the `intent.status` cast silently accepts Stripe statuses outside the declared union (e.g. `requires_action`, `canceled`), and the test suite covers only the happy path with no negative-path or edge-case tests (zero/negative amount, missing payment method, Stripe error).",
+  "verdict_hash": "2d2ee080a2f6ac95",
+  "full_hash": "74bed2b6d56cc493",
+  "duration_ms": 97579,
+  "attempts": 1,
+  "trace_file": "run-10-trace.jsonl"
+}

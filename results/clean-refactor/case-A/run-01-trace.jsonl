@@ -1,0 +1,127 @@
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:51.855Z"}
+{"type":"node_start","step":"load-diff","content":"<bash>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:51.860Z"}
+{"type":"node_complete","step":"load-diff","content":"<bash>","duration_ms":12,"workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:51.871Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:51.873Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:57.388Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:57.392Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:57.393Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:59.589Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:59.593Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:41:59.599Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:06.607Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:06.610Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:06.611Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:08.279Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:08.283Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:08.296Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:15.551Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:15.553Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:15.554Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:17.791Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:17.796Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:17.803Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:24.957Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:24.959Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:24.960Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:27.465Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:27.469Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:27.479Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:34.848Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:34.851Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:34.852Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:36.552Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:36.556Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:36.566Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:42.726Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:42.728Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:42.730Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:44.659Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:44.663Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:44.673Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:51.602Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:51.604Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:51.605Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:53.373Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:53.377Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:53.386Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:59.048Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:59.051Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:42:59.052Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:00.722Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:00.726Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:00.736Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:07.844Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:07.846Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:07.848Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:09.372Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:09.376Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:09.385Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:15.105Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:15.107Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:15.108Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:18.895Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:18.899Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:18.907Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:24.100Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:24.102Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:24.103Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:25.712Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:25.717Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:25.727Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:31.897Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:31.899Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:31.900Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:34.138Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:34.143Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:34.152Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:41.478Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:41.481Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:41.482Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:43.128Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:43.132Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:43.141Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:50.667Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:50.673Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:50.674Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:52.426Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:52.431Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:52.437Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:58.920Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:58.923Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:43:58.924Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:00.686Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:00.690Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:00.699Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:08.535Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:08.537Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:08.538Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:10.207Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:10.211Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:10.220Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:16.834Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:16.837Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:16.838Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:18.753Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:18.757Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:18.762Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:24.316Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:24.319Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:24.320Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:26.160Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:26.164Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:26.174Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:34.042Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:34.044Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:34.045Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:36.422Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:36.429Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:36.444Z"}
+{"type":"assistant","content":"You've hit your limit · resets 5am (Africa/Johannesburg)","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:43.471Z"}
+{"type":"node_error","step":"code-review","error":"Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:43.474Z"}
+{"type":"workflow_error","error":"DAG workflow 'experiment-case-a' completed with failures: 'code-review': Node 'code-review' failed: SDK returned success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T01:44:43.475Z"}
+{"type":"workflow_start","workflow_name":"experiment-case-a","content":"/Users/rainierpotgieter/development/archon-test/fixtures/clean-refactor/diff.patch","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:21.827Z"}
+{"type":"node_skipped","step":"load-diff","content":"prior_success","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:21.835Z"}
+{"type":"node_start","step":"code-review","content":"<inline>","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:21.847Z"}
+{"type":"tool","tool_name":"StructuredOutput","tool_input":{"verdict":"APPROVE","severity_counts":{"critical":0,"high":0,"medium":0,"low":2},"summary":"This PR is a clean, well-scoped DRY refactor: it extracts a two-call-site inline pattern into a tested utility with no security concerns or architectural misfit. Two low-severity gaps are worth noting. First, the test suite covers the happy path, zero, and negative values but omits invalid currency codes — `Intl.NumberFormat` throws a `RangeError` for unrecognized codes (e.g. `'XYZ'`), and since `currency` is an unconstrained `string` parameter with no validation, a bad caller can crash at runtime; a test and/or a try/catch with a sensible fallback would harden this. Second, the EUR assertion (`'€49.99'`) assumes stable ICU data across environments — Node and Bun can produce subtly different symbol placement or spacing depending on the bundled ICU version, which could make this test flaky in CI on a different OS image; pinning the locale expectation or using a regex match would be more resilient. Neither issue warrants blocking the merge."},"workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:51.894Z"}
+{"type":"node_complete","step":"code-review","content":"<inline>","duration_ms":32687,"tokens":{"input":4,"output":1018},"workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:54.526Z"}
+{"type":"workflow_complete","workflow_id":"d30f958dd889c71bb1833ddcf9043e1f","ts":"2026-04-19T03:22:54.527Z"}

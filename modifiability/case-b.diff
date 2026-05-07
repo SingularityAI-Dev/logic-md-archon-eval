@@ -1,0 +1,18 @@
+--- case-b-original.logic.md	2026-04-19 03:09:05
++++ case-b-modified.logic.md	2026-04-19 03:10:14
+@@ -120,10 +120,11 @@
+       in order (first match wins):
+ 
+       1. ANY issue with severity CRITICAL → verdict = REQUEST_CHANGES
+-      2. >= 2 issues with severity HIGH → verdict = REQUEST_CHANGES
+-      3. exactly 1 HIGH issue → verdict = NEEDS_DISCUSSION
+-      4. only MEDIUM/LOW issues → verdict = NEEDS_DISCUSSION if MEDIUM count >= 2, else APPROVE
+-      5. no issues → verdict = APPROVE
++      2. ANY issue with severity HIGH that came from `assess_security` → verdict = REQUEST_CHANGES
++      3. >= 2 issues with severity HIGH (any source) → verdict = REQUEST_CHANGES
++      4. exactly 1 HIGH issue (non-security) → verdict = NEEDS_DISCUSSION
++      5. only MEDIUM/LOW issues → verdict = NEEDS_DISCUSSION if MEDIUM count >= 2, else APPROVE
++      6. no issues → verdict = APPROVE
+ 
+       Count issues by severity (deduped if the same issue appears in two steps).
+       Return a final structured verdict with severity_counts and a one-paragraph summary.

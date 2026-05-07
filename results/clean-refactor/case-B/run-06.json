@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-06",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 6,
+  "archon_run_id": "c03f055d4493aa9011f9f5315ddab7d2",
+  "timestamp_iso": "2026-04-19T03:36:32.990Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "Clean refactor extracting repeated inline `$${n.toFixed(2)}` formatting from two call sites into a shared `formatCurrency` utility backed by `Intl.NumberFormat`. No security issues. Tests cover the happy path, zero, negative amounts, and a non-default currency (EUR). Two LOW findings that don't block merging: (1) the test suite omits non-finite inputs (NaN, Infinity), invalid currency codes, and call-site tests that would catch the subtle behavioral change where thousands separators now appear for large amounts; (2) the `'en-US'` locale is hardcoded without a JSDoc note, which could silently surprise future callers if multi-locale support is added. Both are worth a comment but not blockers.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "b254c8644fca15e7",
+  "duration_ms": 92855,
+  "attempts": 1,
+  "trace_file": "run-06-trace.jsonl"
+}

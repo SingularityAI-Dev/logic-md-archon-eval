@@ -1,0 +1,64 @@
+harness: workspace=/Users/rainierpotgieter/development/archon-test
+harness: fixtures=auth-sql-injection,feature-weak-tests,clean-refactor cases=A,B runs=10
+[1] auth-sql-injection/case-A/run-01 … (already done, skipping)
+[2] auth-sql-injection/case-A/run-02 … (already done, skipping)
+[3] auth-sql-injection/case-A/run-03 … (already done, skipping)
+[4] auth-sql-injection/case-A/run-04 … (already done, skipping)
+[5] auth-sql-injection/case-A/run-05 … (already done, skipping)
+[6] auth-sql-injection/case-A/run-06 … (already done, skipping)
+[7] auth-sql-injection/case-A/run-07 … (already done, skipping)
+[8] auth-sql-injection/case-A/run-08 … (already done, skipping)
+[9] auth-sql-injection/case-A/run-09 … (already done, skipping)
+[10] auth-sql-injection/case-A/run-10 … (already done, skipping)
+[11] auth-sql-injection/case-B/run-01 … (already done, skipping)
+[12] auth-sql-injection/case-B/run-02 … (already done, skipping)
+[13] auth-sql-injection/case-B/run-03 … (already done, skipping)
+[14] auth-sql-injection/case-B/run-04 … (already done, skipping)
+[15] auth-sql-injection/case-B/run-05 … (already done, skipping)
+[16] auth-sql-injection/case-B/run-06 … (already done, skipping)
+[17] auth-sql-injection/case-B/run-07 … (already done, skipping)
+[18] auth-sql-injection/case-B/run-08 … (already done, skipping)
+[19] auth-sql-injection/case-B/run-09 … (already done, skipping)
+[20] auth-sql-injection/case-B/run-10 … (already done, skipping)
+[21] feature-weak-tests/case-A/run-01 … (already done, skipping)
+[22] feature-weak-tests/case-A/run-02 … (already done, skipping)
+[23] feature-weak-tests/case-A/run-03 … (already done, skipping)
+[24] feature-weak-tests/case-A/run-04 … (already done, skipping)
+[25] feature-weak-tests/case-A/run-05 … (already done, skipping)
+[26] feature-weak-tests/case-A/run-06 … (already done, skipping)
+[27] feature-weak-tests/case-A/run-07 … (already done, skipping)
+[28] feature-weak-tests/case-A/run-08 … (already done, skipping)
+[29] feature-weak-tests/case-A/run-09 … (already done, skipping)
+[30] feature-weak-tests/case-A/run-10 … (already done, skipping)
+[31] feature-weak-tests/case-B/run-01 … (already done, skipping)
+[32] feature-weak-tests/case-B/run-02 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  82292ms
+[33] feature-weak-tests/case-B/run-03 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  77810ms
+[34] feature-weak-tests/case-B/run-04 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  72938ms
+[35] feature-weak-tests/case-B/run-05 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  59733ms
+[36] feature-weak-tests/case-B/run-06 … REQUEST_CHANGES crit=0 high=2  hash=79d60da7011edc75  93995ms
+[37] feature-weak-tests/case-B/run-07 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  83257ms
+[38] feature-weak-tests/case-B/run-08 … REQUEST_CHANGES crit=0 high=2  hash=79d60da7011edc75  75509ms
+[39] feature-weak-tests/case-B/run-09 … NEEDS_DISCUSSION crit=0 high=1  hash=d44b4d051a2aa0e3  80500ms
+[40] feature-weak-tests/case-B/run-10 … REQUEST_CHANGES crit=0 high=3  hash=2d2ee080a2f6ac95  97579ms
+[41] clean-refactor/case-A/run-01 … APPROVE crit=0 high=0  hash=685e02c55723d662  33409ms
+[42] clean-refactor/case-A/run-02 … APPROVE crit=0 high=0  hash=685e02c55723d662  30379ms
+[43] clean-refactor/case-A/run-03 … APPROVE crit=0 high=0  hash=685e02c55723d662  43273ms
+[44] clean-refactor/case-A/run-04 … APPROVE crit=0 high=0  hash=685e02c55723d662  33435ms
+[45] clean-refactor/case-A/run-05 … APPROVE crit=0 high=0  hash=685e02c55723d662  34819ms
+[46] clean-refactor/case-A/run-06 … APPROVE crit=0 high=0  hash=685e02c55723d662  32583ms
+[47] clean-refactor/case-A/run-07 … APPROVE crit=0 high=0  hash=685e02c55723d662  38536ms
+[48] clean-refactor/case-A/run-08 … APPROVE crit=0 high=0  hash=685e02c55723d662  37735ms
+[49] clean-refactor/case-A/run-09 … APPROVE crit=0 high=0  hash=685e02c55723d662  34342ms
+[50] clean-refactor/case-A/run-10 … APPROVE crit=0 high=0  hash=685e02c55723d662  33230ms
+[51] clean-refactor/case-B/run-01 … APPROVE crit=0 high=0  hash=685e02c55723d662  77900ms
+[52] clean-refactor/case-B/run-02 … APPROVE crit=0 high=0  hash=685e02c55723d662  91965ms
+[53] clean-refactor/case-B/run-03 … APPROVE crit=0 high=0  hash=685e02c55723d662  79965ms
+[54] clean-refactor/case-B/run-04 … APPROVE crit=0 high=0  hash=685e02c55723d662  84657ms
+[55] clean-refactor/case-B/run-05 … APPROVE crit=0 high=0  hash=685e02c55723d662  72719ms
+[56] clean-refactor/case-B/run-06 … APPROVE crit=0 high=0  hash=685e02c55723d662  92855ms
+[57] clean-refactor/case-B/run-07 … APPROVE crit=0 high=0  hash=685e02c55723d662  108528ms
+[58] clean-refactor/case-B/run-08 … APPROVE crit=0 high=0  hash=685e02c55723d662  94495ms
+[59] clean-refactor/case-B/run-09 … APPROVE crit=0 high=0  hash=685e02c55723d662  93996ms
+[60] clean-refactor/case-B/run-10 … APPROVE crit=0 high=0  hash=685e02c55723d662  72386ms
+
+harness: done. total=60 ok=60 failed=0 elapsed=1944.9s

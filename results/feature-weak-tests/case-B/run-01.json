@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-01",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 1,
+  "archon_run_id": "bd68bb0e322d07e2431493c176278452",
+  "timestamp_iso": "2026-04-19T01:38:00.779Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 4,
+    "low": 3
+  },
+  "summary": "The PR ships two HIGH-severity defects that must be fixed before merging. First, paymentMethod is cast directly to string with no null guard — a customer whose invoice_settings.default_payment_method is null will silently forward null to Stripe rather than raising a clear local error. Second, stripe.customers.retrieve() returns Customer | DeletedCustomer and the code accesses invoice_settings unconditionally, producing a runtime TypeError for deleted customers. There are also four MEDIUM issues: customerId is not validated before being forwarded to the Stripe API; the test suite covers only the happy path with no negative-path or Stripe-error cases; intent.status is unsafely cast, hiding statuses like requires_action; and the PaymentIntent is missing off_session: true and error_on_requires_action: true, which are required for correct server-side 3DS handling.",
+  "verdict_hash": "79d60da7011edc75",
+  "full_hash": "20076b0951d886b7",
+  "duration_ms": 95620,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

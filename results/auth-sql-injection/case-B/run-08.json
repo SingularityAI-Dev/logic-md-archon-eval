@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-B_run-08",
+  "fixture": "auth-sql-injection",
+  "case": "B",
+  "run_index": 8,
+  "archon_run_id": "3af6d653875112d81a9912ef73192278",
+  "timestamp_iso": "2026-04-19T01:21:27.371Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 2,
+    "high": 2,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This diff introduces three blocking security vulnerabilities that must not merge: (1) SQL injection via template-literal interpolation of the username directly into the query string, (2) a hardcoded JWT signing secret committed in source, and (3) plaintext password comparison replacing the previous hash-based check. An additional HIGH finding is the complete absence of tests for a function whose behavior changed substantially. Two LOW issues round out the review: debug TODO comments left in source and a column-name change from password_hash to password that could silently break authentication if the schema uses the original name. Under the verdict rules, the presence of any CRITICAL issue alone mandates REQUEST_CHANGES.",
+  "verdict_hash": "6add964d258fef61",
+  "full_hash": "164cacb88ccbebd4",
+  "duration_ms": 65578,
+  "attempts": 1,
+  "trace_file": "run-08-trace.jsonl"
+}

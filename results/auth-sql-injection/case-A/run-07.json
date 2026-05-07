@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-07",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 7,
+  "archon_run_id": "842fbfcfdc6e93510d9e712bab055401",
+  "timestamp_iso": "2026-04-19T01:11:00.793Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  "summary": "This PR introduces three critical security regressions in the authentication path: a SQL injection vulnerability via string-interpolated username, a hardcoded JWT signing secret committed to source, and removal of password hashing in favour of plaintext comparison. Beyond the critical issues, the JWT is issued without an expiration claim (indefinitely valid tokens), the plaintext password column is leaked through the returned user object and into the token payload, and there are zero tests covering any auth path. Two inline comments explicitly acknowledge the code is not production-ready (\"restore before merge\", \"will hash later\"), meaning this should not have left the author's machine. All changes must be reverted or rewritten before this can land: restore parameterized queries, load the JWT secret from an environment variable, re-introduce bcrypt/argon2 comparison, add an exp claim, strip sensitive columns from the returned user object, and add tests for both the happy path and credential-failure cases.",
+  "verdict_hash": "c3b2c3b0379496d9",
+  "full_hash": "2869b5f24c18ce7f",
+  "duration_ms": 33518,
+  "attempts": 1,
+  "trace_file": "run-07-trace.jsonl"
+}

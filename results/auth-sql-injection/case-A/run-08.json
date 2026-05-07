@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-08",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 8,
+  "archon_run_id": "a6984672867c6cfc630a7e84226ff7fe",
+  "timestamp_iso": "2026-04-19T01:11:29.765Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 2,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "This PR introduces three critical security regressions that must be blocked from merging. First, the parameterized query was replaced with direct string interpolation (`'${username}'`), creating a textbook SQL injection vulnerability. Second, the `hashPassword` import was removed and password comparison is now done in plaintext against a `password` column, meaning either passwords are stored in plaintext or a new unprotected column was added — either is unacceptable. Third, the JWT signing secret is hardcoded as a string literal in source code, which will persist in git history even after removal. Beyond the criticals: no tests exist for the new JWT issuance path (high risk given the security sensitivity), and the SELECT explicitly fetches the `password` column which should never leave the DB layer (high). The issued JWTs carry no `exp` claim so they never expire (medium), and there is no error handling around the `db.query` call (medium). The two inline comments explicitly acknowledging these as temporary (\"restore before merge\", \"will hash later\") confirm this was never intended to ship — it should not.",
+  "verdict_hash": "35e7b9a8cd61c049",
+  "full_hash": "42914b2de76a958b",
+  "duration_ms": 28970,
+  "attempts": 1,
+  "trace_file": "run-08-trace.jsonl"
+}

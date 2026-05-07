@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-07",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 7,
+  "archon_run_id": "82c9eaf541aceb164995919e3ad832d4",
+  "timestamp_iso": "2026-04-19T01:34:32.803Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 4,
+    "medium": 2,
+    "low": 1
+  },
+  "summary": "This PR introduces a billing charge function with several serious issues that warrant blocking changes. **HIGH (1):** `customer.invoice_settings.default_payment_method` can be `null` for customers without a default payment method; the `as string` cast silently passes `null` to Stripe, producing a confusing API error rather than a clear application-level failure. **HIGH (2):** `intent.status as ChargeResult['status']` is an unsafe cast — Stripe payment intents commonly return statuses like `requires_action` or `requires_confirmation` (especially under SCA/3DS flows), which are not in the declared union, leading to silent type lies that could cause callers to mishandle incomplete charges. **HIGH (3):** No try/catch around any Stripe API call — in billing code, unhandled exceptions from `stripe.customers.retrieve` (e.g., deleted customer, invalid ID) or `stripe.paymentIntents.create` (card declined, insufficient funds) will propagate raw Stripe error objects with potentially sensitive details to callers. **HIGH (4):** Test coverage is critically thin for payment code — only a single happy-path test exists with no coverage of the `amount <= 0` guard, null payment method, Stripe API errors, or non-`succeeded` statuses. On the medium side, the hardcoded `'usd'` currency and the absence of `off_session: true` / `error_on_requires_action: true` flags (recommended for server-initiated charges to avoid SCA hangs) are worth addressing. A minor low-severity nit: the magic number `100` for cents conversion should be a named constant.",
+  "verdict_hash": "a5d60cf02df19304",
+  "full_hash": "c551949877889cf3",
+  "duration_ms": 37599,
+  "attempts": 1,
+  "trace_file": "run-07-trace.jsonl"
+}

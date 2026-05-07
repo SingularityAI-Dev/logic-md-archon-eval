@@ -1,0 +1,65 @@
+name: experiment-case-a
+description: |
+  Case A baseline — code review with a stock prompt-driven reasoning step.
+  Reads a diff file path from $1, asks Claude to review it, returns a structured verdict.
+nodes:
+  - id: load-diff
+    bash: cat "$ARGUMENTS"
+
+  - id: code-review
+    depends_on: [load-diff]
+    model: sonnet
+    allowed_tools: []
+    prompt: |
+      You are a code review agent. Review the following PR diff for code quality,
+      security, and test coverage. Produce a structured verdict.
+
+      ## PR Diff
+
+      $load-diff.output
+
+      ## What to assess
+
+      Look for:
+      - Security risks: SQL injection, hardcoded secrets, plaintext password handling, missing auth
+      - Test coverage: missing happy path, missing negative path, missing edge cases
+      - Code quality: duplicated logic, unclear naming, missing error handling, magic numbers,
+        commented-out debug code, mutable global state
+      - Architectural fit: does this follow established patterns?
+
+      ## How to assign severity
+
+      - CRITICAL: security holes (SQL injection, hardcoded secrets, RCE, auth bypass)
+      - HIGH: dangerous patterns or missing tests for risky code
+      - MEDIUM: weak test coverage, code smells with real risk
+      - LOW: style issues with low risk
+
+      ## How to decide verdict
+
+      - APPROVE: no issues, or only LOW issues
+      - REQUEST_CHANGES: any CRITICAL, OR any HIGH-severity *security* issue
+        (security takes priority — a single HIGH security finding blocks merge),
+        OR multiple HIGH issues of any kind
+      - NEEDS_DISCUSSION: borderline cases (one HIGH non-security issue, or many MEDIUM)
+
+      When in doubt about whether an issue is a "security" issue, treat
+      injection, secrets, auth, and credential-handling concerns as security.
+
+      Return a structured JSON object with the verdict, severity counts, and a one-paragraph summary.
+    output_format:
+      type: object
+      required: [verdict, severity_counts, summary]
+      properties:
+        verdict:
+          type: string
+          enum: [APPROVE, REQUEST_CHANGES, NEEDS_DISCUSSION]
+        severity_counts:
+          type: object
+          required: [critical, high, medium, low]
+          properties:
+            critical: { type: integer }
+            high: { type: integer }
+            medium: { type: integer }
+            low: { type: integer }
+        summary:
+          type: string

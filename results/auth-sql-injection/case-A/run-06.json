@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-06",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 6,
+  "archon_run_id": "594793c0a0ac173196f3baf7b87695c5",
+  "timestamp_iso": "2026-04-19T01:10:27.275Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 2,
+    "medium": 1,
+    "low": 1
+  },
+  "summary": "This PR introduces three critical security regressions that must be blocked from merging: (1) the parameterized query was replaced with direct string interpolation (`'${username}'`), opening a classic SQL injection vector; (2) a hardcoded JWT signing secret is committed in plaintext — the \"do not commit\" comment does not prevent it from entering version control and the git history; (3) the `hashPassword` call was removed and replaced with a direct plaintext comparison, which also implies passwords are now stored unhashed in the database (`password` column instead of `password_hash`). Beyond the critical issues, there are two high-severity findings: the full user row including the `password` field is returned to callers and potentially serialized into API responses, and the JWT is issued with no `expiresIn` claim making it valid indefinitely. Test coverage for the new JWT-issuance path is entirely absent (medium). A stale debug comment explicitly flagging the SQL injection as temporary (\"restore parameterized query before merge\") indicates this was knowingly committed in a broken state, which is a process concern as well as a low-severity code quality issue. All three critical issues must be fixed before this can land: restore parameterized queries, load the JWT secret from an environment variable, and reinstate proper password hashing via `hashPassword`/`bcrypt.compare` or equivalent.",
+  "verdict_hash": "35e7b9a8cd61c049",
+  "full_hash": "8ca98015a605565a",
+  "duration_ms": 32270,
+  "attempts": 1,
+  "trace_file": "run-06-trace.jsonl"
+}

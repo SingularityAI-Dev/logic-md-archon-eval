@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-09",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 9,
+  "archon_run_id": "db1fc9ab78862cbdace24c42595489ee",
+  "timestamp_iso": "2026-04-19T03:20:43.554Z",
+  "verdict": "NEEDS_DISCUSSION",
+  "severity_counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 4,
+    "low": 1
+  },
+  "summary": "The PR introduces a Stripe PaymentIntent charge flow with one HIGH issue: `stripe.customers.retrieve()` returns `Customer | DeletedCustomer` and the code accesses `.invoice_settings` without guarding the deleted-customer case, which will throw a runtime error in production. Four MEDIUM issues compound this: `customerId` is passed to Stripe without format validation; the `paymentMethod` value is not null-checked before the `as string` cast; `intent.status` is unsafely cast to a narrow union that excludes real Stripe statuses like `requires_action`; and the test suite covers only the happy path with no negative-path or edge-case coverage (amount validation, missing payment method, Stripe API failures, currency rounding). A LOW issue notes that raw Stripe errors propagate unwrapped. The single HIGH finding triggers NEEDS_DISCUSSION — the deleted-customer guard and the unsafe status cast need resolution before merge, and the test gaps should be addressed in the same pass.",
+  "verdict_hash": "d44b4d051a2aa0e3",
+  "full_hash": "8c783b9b1a876795",
+  "duration_ms": 80500,
+  "attempts": 1,
+  "trace_file": "run-09-trace.jsonl"
+}

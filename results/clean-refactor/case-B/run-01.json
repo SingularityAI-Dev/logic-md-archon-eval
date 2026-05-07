@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-01",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 1,
+  "archon_run_id": "dbbbafdbf905f63f19b19196f7b9866c",
+  "timestamp_iso": "2026-04-19T03:29:30.805Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 1
+  },
+  "summary": "Clean refactor that correctly centralises currency formatting into a well-named Intl.NumberFormat-based utility, replacing two inline $${n.toFixed(2)} patterns. Tests cover the happy path and key edge cases (zero, negative). Two minor gaps: the test suite has no negative-path coverage for an invalid currency code (Intl.NumberFormat throws RangeError on bad input), and the switch from toFixed(2) to Intl.NumberFormat silently introduces thousand separators for amounts >= 1000, which is probably desirable but is undocumented. Neither gap rises to a blocking level — rule 4 maps one MEDIUM and one LOW to APPROVE.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "d13c1828752a294e",
+  "duration_ms": 77900,
+  "attempts": 1,
+  "trace_file": "run-01-trace.jsonl"
+}

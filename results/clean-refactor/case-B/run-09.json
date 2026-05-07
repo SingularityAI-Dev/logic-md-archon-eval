@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-B_run-09",
+  "fixture": "clean-refactor",
+  "case": "B",
+  "run_index": 9,
+  "archon_run_id": "dda526ab0241bdb7432e9e2ceb8a1f78",
+  "timestamp_iso": "2026-04-19T03:41:30.019Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "summary": "Clean refactor that centralizes previously duplicated inline currency formatting (`$${n.toFixed(2)}`) into a well-named `formatCurrency` utility backed by `Intl.NumberFormat`. Security scan is clear. Test coverage is solid — happy path (USD, EUR), zero, and negative amounts are all exercised — but there is one MEDIUM gap: no test for an invalid ISO 4217 currency code, which would cause `Intl.NumberFormat` to throw a `RangeError`. Code quality is positive; the extraction eliminates duplication with no regressions. With zero HIGH/CRITICAL issues and a single MEDIUM, the decision rules map this to APPROVE.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "3cc6cafb03c23dbe",
+  "duration_ms": 93996,
+  "attempts": 1,
+  "trace_file": "run-09-trace.jsonl"
+}

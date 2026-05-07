@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-04",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 4,
+  "archon_run_id": "1e54a2ff372015ba702df9d62034f5a3",
+  "timestamp_iso": "2026-04-19T01:32:27.734Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 2,
+    "low": 2
+  },
+  "summary": "The implementation has two HIGH-severity issues: first, `customer.invoice_settings.default_payment_method` is not null-checked before being cast with `as string` — if a customer has no default payment method, `undefined` is silently passed to Stripe and the resulting API error goes unhandled, causing an uncontrolled runtime failure in the billing path; second, the test suite covers only a single happy path for financial code, with no tests for the `amount <= 0` guard, missing payment method, Stripe API failures, or non-terminal statuses like `requires_action` (common for SCA/3DS). At MEDIUM severity: `intent.status as ChargeResult['status']` is an unchecked cast that will silently propagate statuses outside the declared union (e.g., `requires_action`, `processing`), masking incomplete charges; and neither Stripe call has error handling, so network or API errors surface as unformatted exceptions. At LOW severity: currency is hardcoded to `'usd'` with no comment justifying the constraint, and `stripe.customers.retrieve` can return a `DeletedCustomer` object whose `invoice_settings` access would throw — no type guard is present.",
+  "verdict_hash": "79d60da7011edc75",
+  "full_hash": "8c54229caf30e74b",
+  "duration_ms": 36490,
+  "attempts": 1,
+  "trace_file": "run-04-trace.jsonl"
+}

@@ -1,0 +1,21 @@
+{
+  "run_id": "auth-sql-injection_case-A_run-10",
+  "fixture": "auth-sql-injection",
+  "case": "A",
+  "run_index": 10,
+  "archon_run_id": "3abdf7c2082c09d243984c9fb1194102",
+  "timestamp_iso": "2026-04-19T01:12:30.375Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 3,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "summary": "This diff introduces three critical security regressions that must be reverted before merge: (1) the parameterized query was replaced with direct string interpolation (`WHERE username = '${username}'`), creating a textbook SQL injection vector; (2) `hashPassword` was removed and replaced with a plaintext equality check against a `password` column, meaning credentials are either stored in plaintext or the hash check is silently bypassed; (3) the JWT signing secret is hardcoded as a string literal in source code, which will be committed to version history and is trivially extractable. Beyond the critical issues, the return value now includes the raw `user.rows[0]` object — which contains the `password` field — leaking credentials to callers (HIGH). The two inline comments (\"restore parameterized query before merge\", \"will hash later\") confirm the author knew these were regressions, making this a case of intentional technical debt rather than an oversight; no tests were added for any of the new code paths (MEDIUM). All three critical issues require reverting to the prior pattern: parameterized queries, bcrypt/argon2 comparison via `hashPassword`, and a secret sourced from an environment variable.",
+  "verdict_hash": "a0499d70a77809f7",
+  "full_hash": "8267ebbf02b601ed",
+  "duration_ms": 26214,
+  "attempts": 1,
+  "trace_file": "run-10-trace.jsonl"
+}

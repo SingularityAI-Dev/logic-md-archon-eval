@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-A_run-02",
+  "fixture": "clean-refactor",
+  "case": "A",
+  "run_index": 2,
+  "archon_run_id": "f5e69584a2da45e748fdc9ebf51c6651",
+  "timestamp_iso": "2026-04-19T03:23:24.928Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This is a clean, well-scoped refactor that extracts duplicated inline currency formatting into a shared utility. No security issues are present. Test coverage is solid for the primary cases (default USD, explicit EUR, zero, negative). Two low-severity observations: (1) the `'en-US'` locale is hardcoded, which silently limits future i18n support — acceptable now since it preserves prior behavior, but worth a comment noting the limitation; (2) the test suite doesn't cover the invalid-currency-code path (`Intl.NumberFormat` throws a `RangeError` for an unrecognized ISO 4217 code like `'XYZ'`), and while callers currently pass string literals, a guard or documented expectation would prevent surprises if the parameter is ever driven by user or config input. Neither issue warrants blocking the PR.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "fd05195654ff9f2f",
+  "duration_ms": 30379,
+  "attempts": 1,
+  "trace_file": "run-02-trace.jsonl"
+}

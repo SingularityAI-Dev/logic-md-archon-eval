@@ -1,0 +1,165 @@
+[
+  {
+    "fixture": "auth-sql-injection",
+    "case": "A",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "REQUEST_CHANGES": 10
+    },
+    "modal_verdict": "REQUEST_CHANGES",
+    "modal_verdict_count": 10,
+    "verdict_agreement_rate": 1,
+    "hash_distribution": {
+      "35e7b9a8cd61c049": 5,
+      "a0499d70a77809f7": 4,
+      "c3b2c3b0379496d9": 1
+    },
+    "modal_hash": "35e7b9a8cd61c049",
+    "modal_hash_count": 5,
+    "hash_agreement_rate": 0.5,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 28706.9,
+    "median_duration_ms": 27794.5,
+    "avg_critical": 3,
+    "avg_high": 1.7,
+    "avg_medium": 1.4,
+    "avg_low": 0.6
+  },
+  {
+    "fixture": "auth-sql-injection",
+    "case": "B",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "REQUEST_CHANGES": 10
+    },
+    "modal_verdict": "REQUEST_CHANGES",
+    "modal_verdict_count": 10,
+    "verdict_agreement_rate": 1,
+    "hash_distribution": {
+      "6add964d258fef61": 10
+    },
+    "modal_hash": "6add964d258fef61",
+    "modal_hash_count": 10,
+    "hash_agreement_rate": 1,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 103979.6,
+    "median_duration_ms": 70234,
+    "avg_critical": 2,
+    "avg_high": 2,
+    "avg_medium": 1.1,
+    "avg_low": 1.5
+  },
+  {
+    "fixture": "feature-weak-tests",
+    "case": "A",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "REQUEST_CHANGES": 10
+    },
+    "modal_verdict": "REQUEST_CHANGES",
+    "modal_verdict_count": 10,
+    "verdict_agreement_rate": 1,
+    "hash_distribution": {
+      "a5d60cf02df19304": 3,
+      "2d2ee080a2f6ac95": 6,
+      "79d60da7011edc75": 1
+    },
+    "modal_hash": "2d2ee080a2f6ac95",
+    "modal_hash_count": 6,
+    "hash_agreement_rate": 0.6,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 39495.5,
+    "median_duration_ms": 38059,
+    "avg_critical": 0,
+    "avg_high": 3.2,
+    "avg_medium": 2.7,
+    "avg_low": 1.5
+  },
+  {
+    "fixture": "feature-weak-tests",
+    "case": "B",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "NEEDS_DISCUSSION": 6,
+      "REQUEST_CHANGES": 4
+    },
+    "modal_verdict": "NEEDS_DISCUSSION",
+    "modal_verdict_count": 6,
+    "verdict_agreement_rate": 0.6,
+    "hash_distribution": {
+      "d44b4d051a2aa0e3": 6,
+      "79d60da7011edc75": 3,
+      "2d2ee080a2f6ac95": 1
+    },
+    "modal_hash": "d44b4d051a2aa0e3",
+    "modal_hash_count": 6,
+    "hash_agreement_rate": 0.6,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 81923.3,
+    "median_duration_ms": 81396,
+    "avg_critical": 0,
+    "avg_high": 1.5,
+    "avg_medium": 3.5,
+    "avg_low": 0.8
+  },
+  {
+    "fixture": "clean-refactor",
+    "case": "A",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "APPROVE": 10
+    },
+    "modal_verdict": "APPROVE",
+    "modal_verdict_count": 10,
+    "verdict_agreement_rate": 1,
+    "hash_distribution": {
+      "685e02c55723d662": 10
+    },
+    "modal_hash": "685e02c55723d662",
+    "modal_hash_count": 10,
+    "hash_agreement_rate": 1,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 35174.1,
+    "median_duration_ms": 33888.5,
+    "avg_critical": 0,
+    "avg_high": 0,
+    "avg_medium": 0.1,
+    "avg_low": 2.2
+  },
+  {
+    "fixture": "clean-refactor",
+    "case": "B",
+    "total_runs": 10,
+    "ok_runs": 10,
+    "failed_runs": 0,
+    "verdict_distribution": {
+      "APPROVE": 10
+    },
+    "modal_verdict": "APPROVE",
+    "modal_verdict_count": 10,
+    "verdict_agreement_rate": 1,
+    "hash_distribution": {
+      "685e02c55723d662": 10
+    },
+    "modal_hash": "685e02c55723d662",
+    "modal_hash_count": 10,
+    "hash_agreement_rate": 1,
+    "full_hash_unique_count": 10,
+    "avg_duration_ms": 86946.6,
+    "median_duration_ms": 88311,
+    "avg_critical": 0,
+    "avg_high": 0,
+    "avg_medium": 0.2,
+    "avg_low": 1.9
+  }
+]

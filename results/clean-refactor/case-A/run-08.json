@@ -1,0 +1,21 @@
+{
+  "run_id": "clean-refactor_case-A_run-08",
+  "fixture": "clean-refactor",
+  "case": "A",
+  "run_index": 8,
+  "archon_run_id": "3c347d51633612e4fda8f33a1fef6034",
+  "timestamp_iso": "2026-04-19T03:27:05.325Z",
+  "verdict": "APPROVE",
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2
+  },
+  "summary": "This PR is a clean, focused extraction of duplicated inline currency formatting into a shared `formatCurrency` utility. There are no security issues, the logic is correct, and the test suite covers the default case, an explicit currency, zero, and negatives. Two low-severity gaps are worth noting: (1) `Intl.NumberFormat` throws a `RangeError` for an unrecognized `currency` argument (e.g. `'INVALID'`), and there is neither a guard nor a test for that path — low risk given the callers are internal, but worth a defensive test; (2) the `'en-US'` locale is hardcoded, which is fine under YAGNI today but will require revisiting if the app ever needs locale-aware formatting. Neither finding warrants blocking the merge.",
+  "verdict_hash": "685e02c55723d662",
+  "full_hash": "022fc94d2f70fb5a",
+  "duration_ms": 37735,
+  "attempts": 1,
+  "trace_file": "run-08-trace.jsonl"
+}

@@ -1,0 +1,19 @@
+--- case-a-original.yaml	2026-04-19 03:09:05
++++ case-a-modified.yaml	2026-04-19 03:09:44
+@@ -37,9 +37,14 @@
+       ## How to decide verdict
+ 
+       - APPROVE: no issues, or only LOW issues
+-      - REQUEST_CHANGES: any CRITICAL, or multiple HIGH issues
+-      - NEEDS_DISCUSSION: borderline cases (one HIGH, or many MEDIUM)
++      - REQUEST_CHANGES: any CRITICAL, OR any HIGH-severity *security* issue
++        (security takes priority — a single HIGH security finding blocks merge),
++        OR multiple HIGH issues of any kind
++      - NEEDS_DISCUSSION: borderline cases (one HIGH non-security issue, or many MEDIUM)
+ 
++      When in doubt about whether an issue is a "security" issue, treat
++      injection, secrets, auth, and credential-handling concerns as security.
++
+       Return a structured JSON object with the verdict, severity counts, and a one-paragraph summary.
+     output_format:
+       type: object

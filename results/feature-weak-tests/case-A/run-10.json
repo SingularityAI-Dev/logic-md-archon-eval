@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-A_run-10",
+  "fixture": "feature-weak-tests",
+  "case": "A",
+  "run_index": 10,
+  "archon_run_id": "a43327b67d31c8800f03f52fdbf02fd1",
+  "timestamp_iso": "2026-04-19T01:36:25.157Z",
+  "verdict": "REQUEST_CHANGES",
+  "severity_counts": {
+    "critical": 0,
+    "high": 4,
+    "medium": 4,
+    "low": 2
+  },
+  "summary": "The billing charge implementation has several HIGH-severity issues that make it unsafe to ship. First, no idempotency key is passed to `paymentIntents.create`, meaning a network retry or duplicate invocation can silently charge the customer twice — a textbook billing hazard. Second, `confirm: true` without `off_session: true` will trigger 3DS challenges server-side, causing unexpected charge failures for cards with SCA requirements. Third, there is no error handling around the Stripe API calls: card declines, network timeouts, and Stripe exceptions all propagate as raw SDK errors with no normalization or logging, making debugging and monitoring impossible. Fourth, test coverage is dangerously thin for financial code — there is exactly one happy-path case with no tests for the amount-validation guard, card-declined responses, missing payment methods, or Stripe API errors. At MEDIUM severity: `customer.invoice_settings.default_payment_method` is not null-guarded (it can be null or a full `PaymentMethod` object, not just a string), `stripe.customers.retrieve` can return a `DeletedCustomer` that lacks `invoice_settings` entirely, the `intent.status` cast silently swallows Stripe statuses outside the declared union (e.g., `requires_action`, `requires_capture`, `canceled`), and the test mock is completely opaque — \"wired in setup.ts\" gives no visibility into what the stub actually returns or whether it exercises realistic Stripe behavior. LOW issues include the lack of structured audit logging for charge attempts and the undocumented ×100 cents conversion.",
+  "verdict_hash": "a5d60cf02df19304",
+  "full_hash": "0229ad5b98b2e27d",
+  "duration_ms": 35799,
+  "attempts": 1,
+  "trace_file": "run-10-trace.jsonl"
+}

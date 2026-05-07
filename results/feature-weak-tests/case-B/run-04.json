@@ -1,0 +1,21 @@
+{
+  "run_id": "feature-weak-tests_case-B_run-04",
+  "fixture": "feature-weak-tests",
+  "case": "B",
+  "run_index": 4,
+  "archon_run_id": "79a05b108613ea250678f1fea558447c",
+  "timestamp_iso": "2026-04-19T03:14:10.543Z",
+  "verdict": "NEEDS_DISCUSSION",
+  "severity_counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 1
+  },
+  "summary": "The PR introduces a chargeCard Stripe integration with one HIGH issue that blocks a clean approval: the default_payment_method field is typed as string | PaymentMethod | null | undefined, but is cast directly to string with no null-guard or type narrowing — a null or expanded object will be silently forwarded to the PaymentIntent create call. Additionally, three MEDIUM issues were found: customerId is not validated locally before hitting the Stripe API; both Stripe calls (customers.retrieve and paymentIntents.create) are unguarded and will throw uncaught exceptions on network or card errors; and tests cover only the happy path with no negative, error, or rounding edge cases. One LOW issue: the dollar-to-cent magic number 100 should be a named constant. The HIGH issue around the unsafe payment method cast should be resolved before merge; the MEDIUMs warrant discussion on whether error-handling strategy and test depth are acceptable for this billing path.",
+  "verdict_hash": "d44b4d051a2aa0e3",
+  "full_hash": "a934ec7b97d04a60",
+  "duration_ms": 72938,
+  "attempts": 1,
+  "trace_file": "run-04-trace.jsonl"
+}
